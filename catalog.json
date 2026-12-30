@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:25:07.091Z",
+  "updatedAt": "2026-12-30T23:34:48.628Z",
   "count": 1,
   "items": [
     {
@@ -7,11 +7,11 @@
       "type": "module",
       "name": "redirects",
       "title": "Redirects & 404 Monitor",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "category": "SEO & Traffic",
       "author": "Taarifa Core Team",
       "description": "Manage 301/302 URL redirects and capture 404 Not Found hits in real time.",
-      "source": "github:TaarifaCMS/taarifa-module-redirects@v1.0.3"
+      "source": "github:TaarifaCMS/taarifa-module-redirects@v1.0.5"
     }
   ]
 }
