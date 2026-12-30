@@ -1,0 +1,39 @@
+name: Build Extensions Catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'entries/**'
+      - 'scripts/build-catalog.js'
+  pull_request:
+    paths:
+      - 'entries/**'
+      - 'scripts/build-catalog.js'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate & Build Catalog
+        run: node scripts/build-catalog.js
+
+      - name: Commit updated catalog
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json CATALOG.md
+          git diff --staged --quiet || git commit -m "chore: rebuild extensions catalog"
+          git push
