@@ -26,13 +26,13 @@ async function fetchJson(url) {
 }
 
 async function getLatestTag(fullName) {
-  const releases = await fetchJson(`https://${API_HOST}/repos/${fullName}/releases/latest`);
-  if (releases && releases.tag_name) {
-    return releases.tag_name;
-  }
   const tags = await fetchJson(`https://${API_HOST}/repos/${fullName}/tags?per_page=1`);
   if (Array.isArray(tags) && tags[0]?.name) {
     return tags[0].name;
+  }
+  const releases = await fetchJson(`https://${API_HOST}/repos/${fullName}/releases/latest`);
+  if (releases && releases.tag_name) {
+    return releases.tag_name;
   }
   return 'main';
 }
