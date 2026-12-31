@@ -3,9 +3,9 @@
   "type": "theme",
   "name": "new-year",
   "title": "Winter & New Year Festive",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "category": "Themes",
   "author": "Taarifa Core Team",
   "description": "Festive winter editorial theme with sapphire & gold palette, multilingual New Year banner and gentle snowfall",
-  "source": "github:TaarifaCMS/taarifa-theme-new-year@v1.0.4"
+  "source": "github:TaarifaCMS/taarifa-theme-new-year@v1.0.5"
 }
