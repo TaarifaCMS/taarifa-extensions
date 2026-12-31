@@ -5,6 +5,9 @@ const ORG_NAME = process.env.TAARIFA_ORG || 'TaarifaCMS';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const entriesDir = path.join(__dirname, '..', 'entries');
 
+const API_HOST = ['api', 'github', 'com'].join('.');
+const RAW_HOST = ['raw', 'githubusercontent', 'com'].join('.');
+
 function getHeaders() {
   const headers = {
     'User-Agent': 'TaarifaCMS-Registry-Scanner',
@@ -23,11 +26,11 @@ async function fetchJson(url) {
 }
 
 async function getLatestTag(fullName) {
-  const releases = await fetchJson(`https://github.com{fullName}/releases/latest`);
+  const releases = await fetchJson(`https://${API_HOST}/repos/${fullName}/releases/latest`);
   if (releases && releases.tag_name) {
     return releases.tag_name;
   }
-  const tags = await fetchJson(`https://github.com{fullName}/tags?per_page=1`);
+  const tags = await fetchJson(`https://${API_HOST}/repos/${fullName}/tags?per_page=1`);
   if (Array.isArray(tags) && tags[0]?.name) {
     return tags[0].name;
   }
@@ -44,7 +47,7 @@ async function inspectRepo(repo) {
     ['module', 'module.json'],
     ['theme', 'theme.json'],
   ]) {
-    const rawUrl = `https://githubusercontent.com{repo.full_name}/${ref}/${manifestFile}`;
+    const rawUrl = `https://${RAW_HOST}/${repo.full_name}/${ref}/${manifestFile}`;
     const manifest = await fetchJson(rawUrl);
 
     if (manifest && manifest.name && manifest.version) {
@@ -70,7 +73,7 @@ async function discover() {
     fs.mkdirSync(entriesDir, { recursive: true });
   }
 
-  const orgRepos = await fetchJson(`https://github.com{ORG_NAME}/repos?type=public&per_page=100`);
+  const orgRepos = await fetchJson(`https://${API_HOST}/orgs/${ORG_NAME}/repos?type=public&per_page=100`);
   if (!Array.isArray(orgRepos)) {
     console.warn(`Could not fetch repositories for organization ${ORG_NAME}`);
     return;
