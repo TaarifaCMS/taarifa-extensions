@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:56:46.421Z",
+  "updatedAt": "2026-12-31T13:59:59.028Z",
   "count": 2,
   "items": [
     {
@@ -7,11 +7,11 @@
       "type": "theme",
       "name": "new-year",
       "title": "Winter & New Year Festive",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "Themes",
       "author": "Taarifa Core Team",
       "description": "Festive winter editorial theme with sapphire & gold palette, multilingual New Year banner and gentle snowfall",
-      "source": "github:TaarifaCMS/taarifa-theme-new-year@v1.0.2"
+      "source": "github:TaarifaCMS/taarifa-theme-new-year@v1.0.3"
     },
     {
       "id": "redirects",
